@@ -25,4 +25,4 @@ const AddToStoredLS = (id) => {
     }
 }
 
-export { AddToStoredLS };
+export { AddToStoredLS ,getStoredApp };
