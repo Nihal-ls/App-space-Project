@@ -5,26 +5,41 @@ import Navbar from '../Components/Navbar';
 import Home from '../Pages/Home';
 import Apps from '../Pages/Apps';
 import Installation from '../Pages/Installation';
+import Errorpage from '../Pages/Errorpage';
+import Appdetails from '../Pages/Appdetails';
 
 const Routes = createBrowserRouter([
     {
-      path: '/',
-      Component: MainLayout,
-      children: [
-        {   
-            index: true,
-            loader: () => fetch('Appdata.json'),
-            Component: Home
-        },
-        {
-            path: '/apps',
-            Component: Apps
-        },
-        {
-            path: 'Installation',
-            Component: Installation
-        }
-      ]
+        path: '/',
+        Component: MainLayout,
+        children: [
+            {
+                index: true,
+                loader: () => fetch('../Appdata.json'),
+                Component: Home,
+
+            },
+            {
+                path: '/apps',
+                loader: () => fetch('../Appdata.json'),
+                Component: Apps
+            },
+            {
+                path: 'Installation',
+                Component: Installation
+            },
+            {
+                path: '/app/:id',
+                loader: () => fetch('../Appdata.json'),
+
+                Component: Appdetails
+            }
+        ],
+
+    },
+    {
+        path: "*",
+        element: <Errorpage></Errorpage>
     },
 ])
 

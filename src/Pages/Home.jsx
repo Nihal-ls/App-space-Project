@@ -6,7 +6,7 @@ import appstoreImg from '../assets/fi_5977575.png'
 import heropng from '../assets/hero.png'
 const Home = () => {
     const data = useLoaderData()
-    const HomePageData = data.slice(0, 6)
+    const HomePageData = data.slice(0, 8)
     return (
         <div>
             <h1 className='text-3xl font-bold text-center mt-10'>We Build <br />
@@ -47,9 +47,9 @@ const Home = () => {
                 </div>
             </div>
 
-            <h1 className='text-2xl font-bold text-center'>Trending Apps</h1>
+            <h1 className='text-2xl mt-10 font-bold text-center'>Trending Apps</h1>
             <p className='text-center text-[#627382] '>Explore All Trending Apps on the Market developed by us</p>
-            <div className='grid gap-3 grid-cols-1 mt-14 md:grid-cols-2 lg:grid-cols-4 container mx-auto mb-8'>
+            <div className='mt-10 mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 max-w-screen-2xl mx-auto gap-2'>
                 {
                     HomePageData.map(App => <AppCard App={App} key={App.id}></AppCard>)
                 }
