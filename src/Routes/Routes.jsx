@@ -7,7 +7,7 @@ import Apps from '../Pages/Apps';
 import Installation from '../Pages/Installation';
 import Errorpage from '../Pages/Errorpage';
 import Appdetails from '../Pages/Appdetails';
-
+import AppNotFound from '../Pages/AppNotFound'
 const Routes = createBrowserRouter([
     {
         path: '/',
@@ -30,9 +30,18 @@ const Routes = createBrowserRouter([
             },
             {
                 path: '/app/:id',
-                loader: () => fetch('../Appdata.json'),
+                loader: async ({ params }) => {
+                    const response = await fetch('../Appdata.json');
+                   
+                    const appData = await response.json();
+                    const appId = params.id;
+                    const app = appData.find(a => String(a.id) === appId);
+                 
+                    return app; 
+                },
+                Component: Appdetails,
+                errorElement: <AppNotFound />
 
-                Component: Appdetails
             }
         ],
 

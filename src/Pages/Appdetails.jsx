@@ -12,8 +12,7 @@ const Appdetails = () => {
     
     const { id } = useParams()
     const apps = useLoaderData()
-    const app = apps.find(a => String(a.id) === id)
-    const { image, title, description, reviews, size, ratings, ratingAvg, companyName, downloads } = app
+    const { image, title, description, reviews, size, ratings, ratingAvg, companyName, downloads } = apps
   
   
      const [btnText,setbtnText] = useState(() => {

@@ -29,7 +29,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end">
-                    <a className="hover:scale-120 transition ease-in-out btn bg-gradient-to-r text-white w-[145px] mr-8 from-[#632EE3]  to-[#9F62F2]" href='https://github.com/Nihal-ls/App-space-Project'><img src={githubimg} alt="" />Contribute</a>
+                    <a className="hover:scale-120 transition ease-in-out btn bg-gradient-to-r text-white w-[145px] mr-8 from-[#632EE3]  to-[#9F62F2]" href='https://github.com/Nihal-ls'><img src={githubimg} alt="" />Contribute</a>
                 </div>
             </div>
         </div>
