@@ -15,7 +15,7 @@ const getStoredApp = () => {
 const AddToStoredLS = (id) => {
     const storedAppData = getStoredApp();
     if (storedAppData.includes(id)) {
-       toast.error('app is already installed')
+      return ''
     }
     else {
         storedAppData.push(id)

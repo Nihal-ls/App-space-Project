@@ -44,7 +44,7 @@ const Apps = () => {
                 </div>
             </div>
             {
-                loading ? (<AppcardLoader></AppcardLoader>) : (
+                loading ? (<AppcardLoader count={16}></AppcardLoader>) : (
                       searchedApps.length > 0 ? (
                           <div className='mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4  max-w-screen-2xl mx-auto gap-2'>
                         {
